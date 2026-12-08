@@ -1,6 +1,7 @@
 #include "UpdateService.h"
 
 #include "AppSettings.h"
+#include "GitHubAuth.h"
 #include "Paths.h"
 #include "ProcessGate.h"
 
@@ -46,6 +47,7 @@ bool httpGet(const QUrl& url, const QByteArray& userAgent, QIODevice* sink, QByt
     QNetworkRequest req(url);
     req.setHeader(QNetworkRequest::UserAgentHeader, userAgent);
     req.setRawHeader("Accept", "application/vnd.github+json");
+    addGitHubAuth(req);
     if (reload)
         req.setRawHeader("Cache-Control", "no-cache");
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);

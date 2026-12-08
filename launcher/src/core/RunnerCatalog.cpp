@@ -1,6 +1,7 @@
 #include "RunnerCatalog.h"
 
 #include "Paths.h"
+#include "GitHubAuth.h"
 
 #include <QCryptographicHash>
 #include <QDir>
@@ -1113,6 +1114,7 @@ bool RunnerCatalogFetch::tryNext()
     // GitHub's API sends the file itself, not its description, when asked for raw
     if (url.host() == QLatin1String("api.github.com"))
         request.setRawHeader("Accept", "application/vnd.github.raw");
+    addGitHubAuth(request);
     // every hop is held to the same rule as the address itself
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::UserVerifiedRedirectPolicy);
     request.setTransferTimeout(kTimeoutMs);

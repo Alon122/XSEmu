@@ -1,6 +1,7 @@
 #include "RunnerUpdate.h"
 
 #include "Paths.h"
+#include "GitHubAuth.h"
 #include "Release.h"
 
 #include <QDir>
@@ -68,6 +69,7 @@ QNetworkRequest apiRequest(const RunnerSpec& spec, const QString& endpoint, int 
     QNetworkRequest request(url);
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("XSEmuLauncher/%1").arg(QStringLiteral(XSEMU_VERSION)));
     request.setRawHeader("Accept", github ? "application/vnd.github+json" : "application/json");
+    addGitHubAuth(request);
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setTransferTimeout(kTimeoutMs);
     return request;
